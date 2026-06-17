@@ -1,0 +1,430 @@
+/* ==========================================
+   Sanofi OPCM Dashboard — Global Styles
+   Premium enterprise design system
+   ========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Primary palette */
+  --sanofi-purple: #7b2d8e;
+  --sanofi-blue: #2c6fbb;
+  --sanofi-dark: #1a1d23;
+  --sanofi-surface: #f4f6f9;
+  --sanofi-card: #ffffff;
+  --sanofi-border: #e2e8f0;
+  --sanofi-text: #1e293b;
+  --sanofi-muted: #64748b;
+  --sanofi-success: #10b981;
+  --sanofi-danger: #ef4444;
+  --sanofi-info: #3b82f6;
+  --sanofi-warning: #f59e0b;
+
+  /* Gradient accents */
+  --gradient-primary: linear-gradient(135deg, #2c6fbb 0%, #7b2d8e 100%);
+  --gradient-surface: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 30px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.06);
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---- Base ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--gradient-surface);
+  color: var(--sanofi-text);
+  margin: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---- Navbar ---- */
+.navbar {
+  background: var(--gradient-primary) !important;
+  border-bottom: none;
+  box-shadow: var(--shadow-md);
+}
+
+.navbar-brand {
+  font-weight: 700 !important;
+  font-size: 1.15rem !important;
+  letter-spacing: -0.01em;
+}
+
+/* ---- Cards ---- */
+.card {
+  border: 1px solid var(--sanofi-border);
+  border-radius: 12px;
+  background: var(--sanofi-card);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card-header {
+  border-radius: 12px 12px 0 0 !important;
+  font-weight: 600;
+}
+
+/* KPI Cards */
+.kpi-card {
+  border: none;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+}
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-primary);
+}
+
+.kpi-card .card-body {
+  padding: 1.25rem;
+}
+
+.kpi-card .kpi-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--sanofi-muted);
+  margin-bottom: 0.5rem;
+}
+
+.kpi-card .kpi-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.kpi-value.text-info { color: var(--sanofi-info) !important; }
+.kpi-value.text-danger { color: var(--sanofi-danger) !important; }
+.kpi-value.text-success { color: var(--sanofi-success) !important; }
+
+/* ---- Sidebar ---- */
+.sidebar-card {
+  border: none;
+  border-radius: 14px;
+  background: var(--sanofi-card);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 1rem;
+}
+
+.sidebar-card .card-body {
+  padding: 1.5rem;
+}
+
+.sidebar-card h5 {
+  font-weight: 700;
+  color: var(--sanofi-blue);
+  font-size: 1rem;
+}
+
+.sidebar-card .form-check {
+  padding-left: 1.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.sidebar-card .form-check-input:checked {
+  background-color: var(--sanofi-blue);
+  border-color: var(--sanofi-blue);
+}
+
+/* ---- Tabs ---- */
+.nav-tabs {
+  border-bottom: 2px solid var(--sanofi-border);
+}
+
+.nav-tabs .nav-link {
+  font-weight: 600;
+  color: var(--sanofi-muted);
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 0.75rem 1.25rem;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+  font-size: 0.9rem;
+}
+
+.nav-tabs .nav-link:hover {
+  color: var(--sanofi-blue);
+  border-bottom-color: rgba(44, 111, 187, 0.3);
+}
+
+.nav-tabs .nav-link.active {
+  color: var(--sanofi-blue) !important;
+  border-bottom-color: var(--sanofi-blue) !important;
+  background: transparent;
+}
+
+/* ---- Sliders ---- */
+.slider-group {
+  margin-bottom: 1.5rem;
+}
+
+.slider-group label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--sanofi-text);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.slider-group .slider-value {
+  font-weight: 700;
+  color: var(--sanofi-blue);
+  font-size: 0.95rem;
+}
+
+.slider-group input[type='range'] {
+  width: 100%;
+  height: 6px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: #e2e8f0;
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+}
+
+.slider-group input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--sanofi-blue);
+  box-shadow: 0 2px 6px rgba(44, 111, 187, 0.4);
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.slider-group input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.slider-group .slider-marks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--sanofi-muted);
+  margin-top: 0.25rem;
+}
+
+/* ---- View Mode Radio ---- */
+.view-mode-group {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.view-mode-group .btn-check + .btn {
+  border-radius: 8px;
+  padding: 0.4rem 1rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: 2px solid var(--sanofi-border);
+  color: var(--sanofi-muted);
+  background: var(--sanofi-card);
+  transition: all var(--transition-fast);
+}
+
+.view-mode-group .btn-check:checked + .btn {
+  background: var(--sanofi-blue);
+  border-color: var(--sanofi-blue);
+  color: white;
+  box-shadow: 0 2px 8px rgba(44, 111, 187, 0.3);
+}
+
+/* ---- Data Table ---- */
+.finance-table {
+  font-size: 0.9rem;
+}
+
+.finance-table thead th {
+  background-color: var(--sanofi-surface);
+  font-weight: 700;
+  color: var(--sanofi-text);
+  border-bottom: 2px solid var(--sanofi-border);
+  padding: 0.75rem 1rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.finance-table tbody td {
+  padding: 0.65rem 1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--sanofi-border);
+}
+
+.finance-table tbody tr:hover {
+  background-color: rgba(44, 111, 187, 0.04);
+}
+
+/* ---- Upload zone ---- */
+.upload-zone {
+  width: 100%;
+  min-height: 120px;
+  border: 2px dashed var(--sanofi-border);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  background: var(--sanofi-surface);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+  color: var(--sanofi-muted);
+  font-size: 0.95rem;
+}
+
+.upload-zone:hover,
+.upload-zone.drag-over {
+  border-color: var(--sanofi-blue);
+  background: rgba(44, 111, 187, 0.05);
+}
+
+.upload-zone a {
+  color: var(--sanofi-blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ---- Chatbot ---- */
+.chat-container {
+  height: 300px;
+  overflow-y: auto;
+  padding: 1rem;
+  background: var(--sanofi-surface);
+  border: 1px solid var(--sanofi-border);
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.chat-bubble {
+  max-width: 80%;
+  padding: 0.6rem 1rem;
+  border-radius: 16px;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  animation: fadeInUp 0.25s ease-out;
+}
+
+.chat-bubble.user {
+  background: var(--sanofi-blue);
+  color: white;
+  margin-left: auto;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-bubble.bot {
+  background: white;
+  border: 1px solid var(--sanofi-border);
+  color: var(--sanofi-text);
+  margin-right: auto;
+  border-bottom-left-radius: 4px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---- Executive narrative ---- */
+.narrative-card {
+  border-left: 4px solid var(--sanofi-blue);
+}
+
+.narrative-card .card-body {
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* ---- Alerts / Insights ---- */
+.insight-alert {
+  border-radius: 12px;
+  border: none;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---- Footer ---- */
+footer {
+  background: var(--sanofi-card) !important;
+}
+
+/* ---- Animations ---- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fadeInUp 0.35s ease-out;
+}
+
+/* ---- Accordion ---- */
+.accordion-button:not(.collapsed) {
+  background-color: rgba(44, 111, 187, 0.08);
+  color: var(--sanofi-blue);
+  font-weight: 600;
+}
+
+.accordion-button {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* ---- Badge ---- */
+.badge {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.45em 0.8em;
+  border-radius: 6px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .kpi-card .kpi-value {
+    font-size: 1.35rem;
+  }
+
+  .nav-tabs .nav-link {
+    font-size: 0.8rem;
+    padding: 0.6rem 0.75rem;
+  }
+
+  .view-mode-group {
+    flex-direction: column;
+  }
+}
